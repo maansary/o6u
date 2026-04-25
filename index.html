@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Dark Dashboard · AI Chatbots Big Bang 2025 | Interactive Study</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1c, #03060c);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1.5rem;
+      color: #eef2ff;
+    }
+
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header dark style */
+    .hero {
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c0e0ff, #79d7ff, #a5f0d1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 5px rgba(0,255,200,0.1);
+    }
+
+    .hero .badge {
+      background: #1e2a3e;
+      color: #bbf0ff;
+      padding: 0.25rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 1rem;
+      vertical-align: middle;
+      display: inline-block;
+      border: 1px solid #2d4a6e;
+    }
+
+    .sub {
+      color: #9bb5d4;
+      margin-top: 0.5rem;
+      font-weight: 500;
+      border-left: 4px solid #3b9eff;
+      padding-left: 1rem;
+      background: rgba(0,20,40,0.3);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* KPI Cards - dark glassmorph */
+    .kpi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.2rem 1.5rem;
+      flex: 1 1 200px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(72, 187, 255, 0.1);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(70, 130, 200, 0.3);
+    }
+
+    .kpi-card i {
+      font-size: 1.8rem;
+      color: #5bc0ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .kpi-card .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #f0fcff;
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #92b9e8;
+    }
+
+    /* chart cards */
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .chart-card {
+      background: rgba(12, 20, 32, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.2rem 1.2rem 1rem 1.2rem;
+      flex: 1;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+      transition: transform 0.1s ease;
+      border: 1px solid rgba(64, 128, 255, 0.25);
+    }
+
+    .chart-card h3 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #d6edff;
+    }
+
+    canvas {
+      max-height: 280px;
+      width: 100%;
+    }
+
+    /* table dark style */
+    .table-wrapper {
+      background: rgba(10, 18, 28, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.2rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+      margin-bottom: 2rem;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .table-wrapper h3 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-left: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #c0e1ff;
+    }
+
+    .rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .rank-table th {
+      text-align: left;
+      padding: 0.9rem 0.5rem;
+      background: rgba(20, 40, 65, 0.7);
+      color: #bbdbff;
+      font-weight: 600;
+    }
+
+    .rank-table td {
+      padding: 0.8rem 0.5rem;
+      border-bottom: 1px solid rgba(72, 120, 184, 0.3);
+      font-weight: 500;
+      color: #e5efff;
+    }
+
+    .rank-table tr:hover {
+      background: rgba(46, 98, 156, 0.25);
+    }
+
+    .trend-up {
+      color: #7de08a;
+      font-weight: 700;
+      background: rgba(30, 80, 50, 0.5);
+      display: inline-block;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .trend-down {
+      color: #ffaa88;
+      background: rgba(120, 50, 30, 0.5);
+      display: inline-block;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #859dbe;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 60px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(72, 187, 255, 0.2);
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 1rem;
+      }
+      .kpi-card .kpi-value {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* custom scroll & accent */
+    ::-webkit-scrollbar {
+      width: 6px;
+      background: #141c2c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c6280;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-container">
+  <div class="hero">
+    <h1>🌑 AI Chatbots · The Big Bang 2025 <span class="badge">Aug 2024 – July 2025</span></h1>
+    <div class="sub">⚡ Dark Analytics: Weighted indicators · Traffic · Citations · Growth · Market share · UX signals</div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <i class="fas fa-chart-line"></i>
+      <div class="kpi-value">55.88B</div>
+      <div class="kpi-label">Total visits (top 10)</div>
+      <div style="font-size:0.7rem; margin-top:5px; color:#6f9fcf;">⬆️ +123.35% YoY</div>
+    </div>
+    <div class="kpi-card">
+      <i class="fas fa-newspaper"></i>
+      <div class="kpi-value">7.7M</div>
+      <div class="kpi-label">Media citations</div>
+      <div style="font-size:0.7rem; color:#8bb3e0;">+776k (+11.16% YoY)</div>
+    </div>
+    <div class="kpi-card">
+      <i class="fas fa-globe"></i>
+      <div class="kpi-value">58 /mo</div>
+      <div class="kpi-label">ChatGPT fresh visits (May-June)</div>
+      <div style="font-size:0.7rem;">🚀 surge per month</div>
+    </div>
+    <div class="kpi-card">
+      <i class="fas fa-chart-pie"></i>
+      <div class="kpi-value">48.36%</div>
+      <div class="kpi-label">ChatGPT Market Share</div>
+      <div style="font-size:0.7rem;">#1 undisputed leader</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 1: Market Share & Annual Visits -->
+  <div class="two-col">
+    <div class="chart-card">
+      <h3><i class="fas fa-chart-simple"></i> Market Share by Visits (%)</h3>
+      <canvas id="marketShareChart" width="400" height="280" style="max-height:260px"></canvas>
+      <div style="font-size:0.7rem; margin-top: 10px; color:#8fb4df;">Dominance: ChatGPT · DeepSeek · Claude · Gemini</div>
+    </div>
+    <div class="chart-card">
+      <h3><i class="fas fa-chart-column"></i> Annual Web Visits (Billions)</h3>
+      <canvas id="visitsChart" width="400" height="280" style="max-height:260px"></canvas>
+      <div style="font-size:0.7rem;">ChatGPT 46.59B, other giants expanding</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 2: Session Duration & YoY Growth -->
+  <div class="two-col">
+    <div class="chart-card">
+      <h3><i class="fas fa-hourglass-half"></i> Avg. Session Duration (min)</h3>
+      <canvas id="sessionChart" width="400" height="240" style="max-height:220px"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3><i class="fas fa-rocket"></i> YoY Growth by Visits (%)</h3>
+      <canvas id="growthChart" width="400" height="240" style="max-height:220px"></canvas>
+      <div style="margin-top: 8px;">DeepSeek +48,848% · Claude +156% · Gemini +201%</div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE RANKINGS TABLE -->
+  <div class="table-wrapper">
+    <h3><i class="fas fa-trophy"></i> 🏆 Leaderboard · Weighted Ranking & Core Metrics</h3>
+    <div style="overflow-x: auto;">
+      <table class="rank-table" id="chatbotTable">
+        <thead>
+          <tr><th>Rank</th><th>Chatbot</th><th>Annual Visits (B)</th><th>Market Share (%)</th><th>YoY Growth (%)</th><th>Media Citations (K)</th><th>Avg Session (min)</th><th>App Store Rating ⭐</th></tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- JS will fill -->
+        </tbody>
+       </table>
+    </div>
+    <div class="footer-note" style="margin-top:1rem; text-align:left; background:transparent; padding:0.5rem 0; border: none;">
+      <i class="fas fa-database"></i> *Data synthesis: OneLiteWeb study + Semrush + aitools.xyz + MuckRack. DeepSeek growth reflects meteoric rise from minimal base.
+    </div>
+  </div>
+
+  <!-- INSIGHT CARDS: DeepSeek drop & Claude momentum -->
+  <div class="two-col" style="margin-bottom: 1rem;">
+    <div class="chart-card">
+      <h3><i class="fas fa-chart-line"></i> DeepSeek: Volatility Insight</h3>
+      <div style="display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+        <div><span style="font-weight:800; font-size: 2rem; color:#f5b87b;">520M</span> <span style="color:#afc9f0;">peak (Feb'25)</span> → <span style="font-weight:800; font-size:2rem; color:#f59e6b;">314.6M</span> <span style="color:#b7d0f0;">(July'25)</span></div>
+        <div><i class="fas fa-arrow-down" style="color:#f39c6d;"></i> <strong style="color:#fbbf8a;">-39.52%</strong> from peak · lost 205.6M monthly visits</div>
+      </div>
+      <div style="margin-top: 12px; background: rgba(0,30,45,0.6); border-radius: 24px; padding: 10px;"><i class="fas fa-waveform"></i> Explosive growth correction after Feb hype, still top 3 by visits.</div>
+    </div>
+    <div class="chart-card">
+      <h3><i class="fas fa-chart-simple"></i> Claude · Q2 Momentum Spike</h3>
+      <div><span style="font-weight:800; font-size: 1.6rem;">138.6M</span> <span style="color:#bbdcff;">avg (annual)</span> vs <span style="font-weight:800; font-size:1.6rem; color:#7ad0b0;">246.2M</span> <span style="color:#c6e2ff;">peak (May-July '25)</span></div>
+      <div class="trend-up" style="margin-top: 10px; display:inline-block;">📈 +77% surge in latest quarter</div>
+      <div style="margin-top: 12px;"><i class="fas fa-star" style="color:#ffcd7e;"></i> Rank #2 overall · Strong session duration</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    🤖 Dark Interactive Dashboard — "The AI Big Bang Study 2025" by OneLiteWeb. Data reflects Aug 2024 – July 2025. <br>
+    Visibility & Awareness | Momentum | User Experience. ChatGPT leads with 48.36% market share + 46.59B annual visits.
+  </div>
+</div>
+
+<script>
+  // Data accurate to infographic (top 8 plus residual info)
+  const chatbotsData = [
+    { rank: 1, name: "ChatGPT", annualVisits: 46.59, marketShare: 48.36, growth: 106, citations: 2400.0, session: 12.6, rating: 4.7 },
+    { rank: 2, name: "Claude", annualVisits: 1.66, marketShare: 1.74, growth: 156, citations: 1800.0, session: 11.13, rating: 4.6 },
+    { rank: 3, name: "DeepSeek", annualVisits: 2.74, marketShare: 3.96, growth: 48848, citations: 118.9, session: 16.44, rating: 4.4 },
+    { rank: 4, name: "Gemini (Google)", annualVisits: 1.15, marketShare: 1.07, growth: 201, citations: 1000.0, session: 11.34, rating: 4.5 },
+    { rank: 5, name: "Mistral", annualVisits: 1.13, marketShare: 0.98, growth: 420, citations: 940.0, session: 11.34, rating: 4.3 },
+    { rank: 6, name: "Perplexity AI", annualVisits: 1.47, marketShare: 1.42, growth: 227, citations: 1100.0, session: 13.14, rating: 4.6 },
+    { rank: 7, name: "Copilot (Bing)", annualVisits: 0.68, marketShare: 0.16, growth: 319, citations: 319.5, session: 12.36, rating: 4.3 },
+    { rank: 8, name: "Character.ai", annualVisits: 0.101, marketShare: 0.07, growth: 199.6, citations: 38.3, session: 11.34, rating: 4.2 }
+  ];
+
+  // Render table rows
+  const tableBody = document.getElementById('tableBody');
+  function renderTable() {
+    tableBody.innerHTML = '';
+    chatbotsData.forEach(bot => {
+      const row = document.createElement('tr');
+      row.appendChild(createCell(bot.rank.toString(), false));
+      row.appendChild(createCell(`<strong>${bot.name}</strong>`, true));
+      row.appendChild(createCell(bot.annualVisits.toFixed(2) + 'B', false));
+      row.appendChild(createCell(bot.marketShare.toFixed(2) + '%', false));
+      let growthDisplay = bot.growth >= 1000 ? `${bot.growth.toLocaleString()}%` : `${bot.growth}%`;
+      let growthHtml = bot.name === "DeepSeek" ? `<span class="trend-up">⚡ +${bot.growth.toLocaleString()}%</span>` : (bot.growth > 100 ? `<span class="trend-up">+${bot.growth}%</span>` : `+${bot.growth}%`);
+      const growthCell = document.createElement('td');
+      growthCell.innerHTML = growthHtml;
+      row.appendChild(growthCell);
+      row.appendChild(createCell(bot.citations.toFixed(0) + 'K', false));
+      row.appendChild(createCell(bot.session.toFixed(2) + ' min', false));
+      row.appendChild(createCell('⭐ ' + bot.rating.toFixed(1), false));
+      tableBody.appendChild(row);
+    });
+  }
+  function createCell(content, isHtml = false) {
+    const td = document.createElement('td');
+    if (isHtml) td.innerHTML = content;
+    else td.innerText = content;
+    return td;
+  }
+  renderTable();
+
+  // Market Share Doughnut (dark mode friendly palette)
+  let marketLabels = [];
+  let marketShares = [];
+  chatbotsData.forEach(b => { marketLabels.push(b.name); marketShares.push(b.marketShare); });
+  const otherTotal = 100 - marketShares.reduce((a,b)=>a+b,0);
+  if (otherTotal > 0.01) { marketLabels.push("Others (Top10)"); marketShares.push(otherTotal); }
+  const marketCtx = document.getElementById('marketShareChart').getContext('2d');
+  new Chart(marketCtx, {
+    type: 'doughnut',
+    data: {
+      labels: marketLabels,
+      datasets: [{
+        data: marketShares,
+        backgroundColor: ['#3f8ec9', '#59b08c', '#e68a5e', '#679fcf', '#9f86c0', '#4aa3a3', '#e9b35f', '#a569bd', '#5f8b9f'],
+        borderWidth: 0,
+        hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'right', labels: { color: '#cde3ff', font: { size: 10 } } },
+        tooltip: { bodyColor: '#eef4ff', callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw.toFixed(2)}%` } }
+      }
+    }
+  });
+
+  // Annual Visits Bar (Billions)
+  const visitsCtx = document.getElementById('visitsChart').getContext('2d');
+  new Chart(visitsCtx, {
+    type: 'bar',
+    data: {
+      labels: chatbotsData.map(b => b.name),
+      datasets: [{
+        label: 'Annual Web Visits (Billions)',
+        data: chatbotsData.map(b => b.annualVisits),
+        backgroundColor: '#3d8bcb',
+        borderRadius: 10,
+        barPercentage: 0.65
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Visits (Billions)', color: '#adcaf0' }, ticks: { color: '#c9deff' } }, x: { ticks: { color: '#cbdefa' } } },
+      plugins: { tooltip: { bodyColor: '#f0f6ff' }, legend: { labels: { color: '#cae3ff' } } }
+    }
+  });
+
+  // Session Duration Chart
+  const sessionCtx = document.getElementById('sessionChart').getContext('2d');
+  new Chart(sessionCtx, {
+    type: 'bar',
+    data: {
+      labels: chatbotsData.map(b => b.name),
+      datasets: [{
+        label: 'Avg Session Duration (minutes)',
+        data: chatbotsData.map(b => b.session),
+        backgroundColor: '#5fbb9b',
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      scales: { y: { title: { display: true, text: 'Minutes', color: '#bcd6ff' }, ticks: { color: '#cde5ff' } }, x: { ticks: { color: '#c6daff' } } },
+      plugins: { legend: { labels: { color: '#cfe5ff' } } }
+    }
+  });
+
+  // Growth Chart - handling DeepSeek huge value gracefully
+  const growthCtx = document.getElementById('growthChart').getContext('2d');
+  const growthData = chatbotsData.map(b => b.growth);
+  new Chart(growthCtx, {
+    type: 'bar',
+    data: {
+      labels: chatbotsData.map(b => b.name),
+      datasets: [{
+        label: 'YoY Growth by Visits (%)',
+        data: growthData,
+        backgroundColor: '#f0a15e',
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      scales: {
+        y: {
+          title: { display: true, text: 'Growth (%)', color: '#c2dcff' },
+          ticks: { color: '#cbdefa', callback: (val) => val > 2000 ? val.toExponential(2) : val }
+        },
+        x: { ticks: { color: '#cce2fe' } }
+      },
+      plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toLocaleString()}% growth` } }, legend: { labels: { color: '#cae5ff' } } }
+    }
+  });
+
+  // Additional dynamic micro interaction: add hover glow effect on cards
+  const cards = document.querySelectorAll('.chart-card, .kpi-card, .table-wrapper');
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', (e) => {
+      card.style.transform = 'translateY(-2px)';
+      card.style.transition = 'transform 0.2s ease';
+      card.style.borderColor = 'rgba(100, 180, 250, 0.6)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0px)';
+      card.style.borderColor = 'rgba(64, 128, 255, 0.25)';
+    });
+  });
+</script>
+</body>
+</html>
